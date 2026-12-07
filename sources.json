@@ -1,0 +1,414 @@
+{
+ "capital": {
+  "category": "جغرافيا وتاريخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 199,
+  "keptRows": 194,
+  "query": "SELECT ?l ?k ?sl WHERE{?x wdt:P31 wd:Q6256;wdt:P36 ?kk;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?kk rdfs:label ?k.FILTER(LANG(?k)=\"ar\")FILTER NOT EXISTS{?x wdt:P576 ?e}FILTER NOT EXISTS{?x wdt:P36 ?k2 FILTER(?k2!=?kk)}}"
+ },
+ "painter": {
+  "category": "أفلام وفن",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 19,
+  "keptRows": 19,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q3305213;wdt:P170 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>45)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P170 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "director": {
+  "category": "أفلام وفن",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 363,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q11424;wdt:P57 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>45)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P57 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "company": {
+  "category": "علوم وتقنية",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 47,
+  "keptRows": 47,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q4830453;wdt:P112 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>60)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P112 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "element": {
+  "category": "علوم وتقنية",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 121,
+  "keptRows": 118,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q11344;wdt:P246 ?p;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")}LIMIT 200"
+ },
+ "mountain": {
+  "category": "حيوانات وطبيعة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 74,
+  "keptRows": 74,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q8502;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>50)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "wh": {
+  "category": "ثقافة عامة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 55,
+  "keptRows": 52,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q9259;wdt:P17 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "currency": {
+  "category": "ثقافة عامة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 190,
+  "keptRows": 189,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q6256;wdt:P38 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P38 ?p2 FILTER(?p2!=?pp)}FILTER NOT EXISTS{?x wdt:P576 ?e}}LIMIT 300"
+ },
+ "inventor": {
+  "category": "ثقافة عامة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 375,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P61 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>40)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P61 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "club": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 399,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q476028;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>40)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "stadium": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 238,
+  "keptRows": 238,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q483110;wdt:P131 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>20)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P131 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "fifa": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 22,
+  "keptRows": 22,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P3450 wd:Q19317;wdt:P17 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 150"
+ },
+ "athlete": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 43,
+  "keptRows": 43,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q5;wdt:P106 wd:Q2066131;wdt:P641 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>60)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P641 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "litwork": {
+  "category": "اللغة العربية والأدب",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 393,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q7725634;wdt:P50 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>15)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P50 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "writer": {
+  "category": "اللغة العربية والأدب",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 392,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q36180;wdt:P27 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>50)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P27 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "poet": {
+  "category": "اللغة العربية والأدب",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 389,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q49757;wdt:P27 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>20)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P27 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "river": {
+  "category": "حيوانات وطبيعة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 213,
+  "keptRows": 212,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q4022;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>40)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "island": {
+  "category": "حيوانات وطبيعة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 398,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q23442;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>30)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "volcano": {
+  "category": "حيوانات وطبيعة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 83,
+  "keptRows": 83,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q8072;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>20)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "dish2": {
+  "category": "طعام ومطبخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 171,
+  "keptRows": 146,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q746549;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>20)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "disc": {
+  "category": "علوم وتقنية",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 70,
+  "keptRows": 70,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q11344;wdt:P61 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P61 ?p2 FILTER(?p2!=?pp)}}LIMIT 200"
+ },
+ "filmc": {
+  "category": "أفلام وفن",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 231,
+  "keptRows": 199,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q11424;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>60)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "pwork": {
+  "category": "مسرحيات",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 300,
+  "keptRows": 281,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P50 ?pp.?pp wdt:P106 wd:Q214917.?x wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P50 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "pcountry": {
+  "category": "مسرحيات",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 300,
+  "keptRows": 293,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q214917;wdt:P27 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>15)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P27 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "pcity": {
+  "category": "مسرحيات",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 300,
+  "keptRows": 299,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q214917;wdt:P19 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>15)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P19 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "theatre": {
+  "category": "مسرحيات",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 177,
+  "keptRows": 174,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q24354;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>5)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "drink": {
+  "category": "طعام ومطبخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 78,
+  "keptRows": 66,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q40050;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>8)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "dessert": {
+  "category": "طعام ومطبخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 27,
+  "keptRows": 25,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q182940;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>5)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "bread": {
+  "category": "طعام ومطبخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 15,
+  "keptRows": 15,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q7802;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>5)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "cont": {
+  "category": "جغرافيا وتاريخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 199,
+  "keptRows": 198,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q6256;wdt:P30 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P30 ?p2 FILTER(?p2!=?pp)}FILTER NOT EXISTS{?x wdt:P576 ?e}}LIMIT 300"
+ },
+ "cityc": {
+  "category": "جغرافيا وتاريخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 368,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q515;wdt:P17 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>90)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P17 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "battle": {
+  "category": "جغرافيا وتاريخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 157,
+  "keptRows": 151,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q178561;wdt:P585 ?d;wikibase:sitelinks ?sl.FILTER(?sl>30)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")BIND(STR(YEAR(?d)) AS ?p)FILTER(YEAR(?d)>1)FILTER NOT EXISTS{?x wdt:P585 ?d2 FILTER(YEAR(?d2)!=YEAR(?d))}}LIMIT 300"
+ },
+ "filmy": {
+  "category": "أفلام وفن",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 107,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q11424;wdt:P577 ?d;wikibase:sitelinks ?sl.FILTER(?sl>60)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")BIND(STR(YEAR(?d)) AS ?p)FILTER(YEAR(?d)>1900)FILTER NOT EXISTS{?x wdt:P577 ?d2 FILTER(YEAR(?d2)!=YEAR(?d))}}LIMIT 400"
+ },
+ "actor": {
+  "category": "أفلام وفن",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 398,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q33999;wdt:P27 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>80)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P27 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "proglang": {
+  "category": "علوم وتقنية",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 34,
+  "keptRows": 31,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q9143;wdt:P287 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>20)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P287 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "game": {
+  "category": "علوم وتقنية",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 39,
+  "keptRows": 31,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q7889;wdt:P178 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>50)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P178 ?p2 FILTER(?p2!=?pp)}}LIMIT 300"
+ },
+ "elnum": {
+  "category": "علوم وتقنية",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 118,
+  "keptRows": 109,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q11344;wdt:P1086 ?p;wikibase:sitelinks ?sl.FILTER(xsd:integer(?p)<=118)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")}LIMIT 200"
+ },
+ "animal": {
+  "category": "حيوانات وطبيعة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 364,
+  "keptRows": 236,
+  "query": "SELECT ?l ?p ?sl WHERE{VALUES ?c{wd:Q7377 wd:Q5113 wd:Q10811 wd:Q10908}?x wdt:P105 wd:Q7432;wikibase:sitelinks ?sl.FILTER(?sl>80)?x wdt:P171+ ?c.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?c rdfs:label ?p.FILTER(LANG(?p)=\"ar\")}LIMIT 500"
+ },
+ "sportorig": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 38,
+  "keptRows": 27,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q349;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>20)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 200"
+ },
+ "footballer": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 167,
+  "keptRows": 167,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q937857;wdt:P27 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>70)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P27 ?p2 FILTER(?p2!=?pp)}}LIMIT 400"
+ },
+ "wcwin": {
+  "category": "رياضة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 23,
+  "keptRows": 23,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P3450 wd:Q19317;wdt:P1346 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P1346 ?p2 FILTER(?p2!=?pp)}}LIMIT 100"
+ },
+ "cheese": {
+  "category": "طعام ومطبخ",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 45,
+  "keptRows": 15,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31/wdt:P279* wd:Q10943;wdt:P495 ?pp;wikibase:sitelinks ?sl.FILTER(?sl>5)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P495 ?p2 FILTER(?p2!=?pp)}}LIMIT 200"
+ },
+ "wbirth": {
+  "category": "اللغة العربية والأدب",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 395,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q36180;wdt:P569 ?d;wikibase:sitelinks ?sl.FILTER(?sl>60)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")BIND(STR(YEAR(?d)) AS ?p)FILTER(YEAR(?d)>1000)FILTER NOT EXISTS{?x wdt:P569 ?d2 FILTER(YEAR(?d2)!=YEAR(?d))}}LIMIT 400"
+ },
+ "pbirth": {
+  "category": "اللغة العربية والأدب",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 400,
+  "keptRows": 389,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P106 wd:Q49757;wdt:P569 ?d;wikibase:sitelinks ?sl.FILTER(?sl>25)?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")BIND(STR(YEAR(?d)) AS ?p)FILTER(YEAR(?d)>1000)FILTER NOT EXISTS{?x wdt:P569 ?d2 FILTER(YEAR(?d2)!=YEAR(?d))}}LIMIT 400"
+ },
+ "lang": {
+  "category": "ثقافة عامة",
+  "source": "Wikidata SPARQL https://query.wikidata.org/sparql",
+  "license": "CC0",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "rawRows": 115,
+  "keptRows": 114,
+  "query": "SELECT ?l ?p ?sl WHERE{?x wdt:P31 wd:Q6256;wdt:P37 ?pp;wikibase:sitelinks ?sl.?x rdfs:label ?l.FILTER(LANG(?l)=\"ar\")?pp rdfs:label ?p.FILTER(LANG(?p)=\"ar\")FILTER NOT EXISTS{?x wdt:P37 ?p2 FILTER(?p2!=?pp)}FILTER NOT EXISTS{?x wdt:P576 ?e}}LIMIT 300"
+ },
+ "quran": {
+  "source": "https://api.alquran.cloud/v1/surah and /v1/quran/quran-simple",
+  "fetchedAt": "2026-12-05T12:31:05.797Z",
+  "surahs": 114,
+  "ayahsKept": 500,
+  "note": "only verses whose text occurs once in the whole Quran"
+ }
+}

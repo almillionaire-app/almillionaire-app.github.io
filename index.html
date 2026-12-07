@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050f3a">
+<title>المليونير</title>
+<style>
+.andr .sr{position:static;width:auto;height:auto;min-height:2px;margin:0;padding:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;color:transparent;background:transparent;font-size:16px;line-height:1.2;border:0}
+:root{color-scheme:dark}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:#06123a;color:#fff;font:22px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px}
+h1,h2{color:#ffd54a;margin:.4em 0}
+h1{font-size:2em}
+button,select,input{font:inherit;color:#fff;background:#10286e;border:3px solid #ffd54a;border-radius:14px;padding:14px 18px;margin:6px 0;width:100%;text-align:right}
+button{cursor:pointer;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:5px solid #fff;outline-offset:3px}
+button[disabled]{opacity:.4;border-color:#888}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 200px}
+.q{font-size:1.3em;background:#0b1f5c;border-radius:14px;padding:16px}
+.timer{font-size:1.6em;color:#7dffb0;font-weight:700}
+.timer.low{color:#ff6b6b}
+.sel{outline:3px solid #ffd54a}.good{background:#0d5a2b!important}.bad{background:#7a1010!important}
+.msg{background:#0b1f5c;border-radius:14px;padding:14px;margin:10px 0}
+.qh{font-size:1.3em;font-weight:700;color:#ffd54a;margin:.4em 0}.qh:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;inset-inline-start:0;top:0}
+small{color:#b9c6ff}a{color:#9fd0ff}
+ol{padding-inline-start:1.4em}
+[hidden]{display:none!important}
+</style>
+<meta http-equiv="Cache-Control" content="no-store"><meta http-equiv="Pragma" content="no-cache">
+<script>(function(){var B='58';var busy=false;
+function clean(){try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})}).catch(function(){});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})}).catch(function(){})}catch(e){}}
+function atHome(){var h=document.getElementById('s-home');return !h||!h.hidden}
+function reload(b){var k='mg_rl_'+b,n=+(localStorage.getItem(k)||0);if(n>=3)return;localStorage.setItem(k,String(n+1));location.replace(location.pathname+'?r='+b+'&t='+Date.now())}
+window.__chkv=function(nr){if(busy)return;busy=true;try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){busy=false;if(j&&j.build&&String(j.build)!==B){window.__stale=String(j.build);if(!nr&&atHome())reload(window.__stale)}}).catch(function(){busy=false})}catch(e){busy=false}};
+clean();try{if(/^[0-9a-f]{8}\.almillionaire\.pages\.dev$/.test(location.hostname)&&!location.search){location.replace('https://almillionaire.pages.dev/?m='+Date.now())}}catch(e){}window.__chkv();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')window.__chkv()});
+window.addEventListener('pageshow',function(){window.__chkv()});window.addEventListener('focus',function(){window.__chkv()});
+setInterval(function(){window.__chkv(1)},45000);
+})();</script>
+</head>
+<body>
+<main>
+
+
+<section id="s-home">
+
+<h1 id="h-home" tabindex="-1">المليونير</h1>
+<p>لعبة أسئلة من خمسة عشر سؤالا حتى مليون ريال.</p>
+
+<label for="name">اكتب اسمك</label>
+<input id="name" autocomplete="nickname" maxlength="20">
+<label for="cat">اختر الفئة</label>
+<select id="cat"></select>
+<button id="start">ابدأ اللعب</button>
+<button id="btn-board">لوحة المتصدرين</button>
+<button id="btn-set">الإعدادات</button>
+<button id="btn-help">طريقة اللعب</button>
+</section>
+
+<section id="s-game" hidden>
+<p id="h-q" class="qh" tabindex="-1"></p>
+<div id="opts"></div>
+<div class="row"><div class="timer" id="timer" role="timer" aria-live="off"></div></div>
+<div id="aid" class="msg" hidden></div>
+<div class="row">
+<button id="l-fifty">وسيلة المساعدة: حذف إجابتين (خمسين بالمئة)</button>
+<button id="l-aud">وسيلة المساعدة: رأي الجمهور</button>
+<button id="l-phone">وسيلة المساعدة: الاتصال بصديق</button>
+<button id="l-replay" hidden>إعادة تشغيل المقطع</button>
+<button id="l-swap">وسيلة المساعدة: تبديل السؤال</button>
+<button id="l-time">وسيلة المساعدة: ثلاثون ثانية إضافية</button>
+<button id="l-hint">وسيلة المساعدة: تلميح الحرف الأول</button>
+<button id="l-dbl">وسيلة المساعدة: فرصة ثانية</button>
+<button id="l-repeat">إعادة قراءة السؤال والخيارات</button>
+<button id="l-info">رصيدي الآن</button>
+<button id="walk">انسحاب والاحتفاظ بمكسبي</button>
+</div>
+</section>
+
+<section id="s-result" hidden>
+<h2 id="h-res" tabindex="-1"></h2>
+<div class="msg" id="res-text"></div>
+<button id="next">التالي</button>
+</section>
+
+<section id="s-end" hidden>
+<h2 id="h-end" tabindex="-1"></h2>
+<div class="msg" id="end-text"></div>
+<button id="again">العب مرة أخرى</button>
+<button id="end-board">لوحة المتصدرين</button>
+</section>
+
+<section id="s-board" hidden>
+<h2 id="h-board" tabindex="-1">لوحة المتصدرين</h2>
+<h3>على هذا الجهاز</h3><ol id="lb-local"></ol>
+<h3>الترتيب العام على الإنترنت</h3><p id="lb-status"></p><ol id="lb-online"></ol>
+<button id="lb-del">حذف لوحة المتصدرين</button>
+<div id="lb-confirm" class="msg" hidden><p id="lb-ask" tabindex="-1">هل أنت متأكد من حذف جميع النتائج؟ لا يمكن التراجع.</p><button id="lb-yes">نعم، احذف الكل</button><button id="lb-no">إلغاء</button></div>
+<button class="back">رجوع</button>
+</section>
+
+<section id="s-set" hidden>
+<h2 id="h-set" tabindex="-1">الإعدادات</h2>
+<label for="set-music">الموسيقى</label><select id="set-music"><option value="1">تشغيل</option><option value="0">إيقاف</option></select>
+<label for="set-comm">صوت المعلّق</label><select id="set-comm"><option value="1">تشغيل</option><option value="0">إيقاف</option></select>
+<label for="set-time">وقت كل سؤال</label><select id="set-time"><option value="45">45 ثانية</option><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">120 ثانية</option><option value="0">بدون وقت</option></select>
+<label for="set-conf">تأكيد الإجابة قبل الاعتماد</label><select id="set-conf"><option value="0">إيقاف</option><option value="1">تشغيل</option></select>
+<button class="back">رجوع</button>
+</section>
+
+<section id="s-help" hidden>
+<h2 id="h-help" tabindex="-1">طريقة اللعب</h2>
+<div class="msg">
+<p>خمسة عشر سؤالا، من السهل إلى الصعب. كل سؤال له وقت محدد، وإذا انتهى الوقت تُعدّ الإجابة خاطئة. توجد مرحلتا أمان: بعد السؤال 5 (1000 ريال) وبعد السؤال 10 (32000 ريال). إذا أخطأت أو انتهى الوقت تحتفظ بآخر مرحلة أمان وصلت إليها. تقدر تنسحب في أي وقت وتحتفظ بمكسبك الحالي. وسائل المساعدة، وتُستخدم كل واحدة مرة واحدة في اللعبة: «حذف إجابتين»، و«رأي الجمهور» ويعطيك نسبا مئوية، و«الاتصال بصديق» وهو صديق افتراضي يعطيك رأيه وقد يخطئ. الوقت يتوقف أثناء وسائل المساعدة.</p>
+<p>تنبيه: الأسئلة في هذه النسخة الأولى من بنك ثابت لا يتحدث تلقائيا.</p>
+</div>
+<button class="back">رجوع</button>
+</section>
+<div id="live" class="sr" role="status" aria-live="assertive" aria-atomic="true"></div>
+<div id="livep" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script src="questions.js?v=58"></script>
+<script src="snap.js?v=58"></script>
+<script src="bl.js?v=58"></script>
+<script src="live.js?v=58"></script>
+<script src="game.js?v=58"></script>
+</body></html>

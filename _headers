@@ -1,0 +1,24 @@
+/*
+  Access-Control-Allow-Origin: *
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+/
+  Cache-Control: no-store
+/index.html
+  Cache-Control: no-store
+/game.js
+  Cache-Control: no-store
+/live.js
+  Cache-Control: no-store
+/questions.js
+  Cache-Control: no-store
+/questions.json
+  Cache-Control: no-store
+/version.json
+  Cache-Control: no-store
+/v/manifest.json
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-store
+/service-worker.js
+  Cache-Control: no-store
