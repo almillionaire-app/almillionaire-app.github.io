@@ -1,4 +1,4 @@
-const BUILD='65';const AV='50';const AM='55';
+const BUILD='66';const AV='50';const AM='55';
 const OH=s=>{s=String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,' ').trim();let a=2166136261,b=5381;for(const c of s){const k=c.codePointAt(0);a=Math.imul(a^k,16777619)>>>0;b=(Math.imul(b,33)+k)>>>0}return a.toString(36)+'-'+b.toString(36)};
 const $=id=>document.getElementById(id);
 const LEVELS=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
@@ -206,7 +206,7 @@ function tick(){if(S.music&&unlocked){tone(900,0,.08,'square',.04);if(G&&G.i>=9)
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const NK=t=>String(t).replace(/[\u064B-\u0652\u0640\u061F?!.,\u060C:\u061B]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim();
 let _qu=null,_ql=-1;const KQ=q=>q[8]?NK(q[2])+'|'+q[8]:q[7]?NK(q[2])+'|'+q[3]+'|'+q[7].split('/').slice(-2).join('/'):NK(q[2]);
-function QSU(){const LV_=(typeof LIVE!=='undefined')?LIVE:[];const sig=QS.length+'|'+LV_.length+'|'+(LV_[0]?LV_[0][2].length:0)+'|'+(window.__liveGen||0);if(_ql!==sig){const k=new Set();_qu=LV_.concat(QS).filter(q=>{if(q[0]==='مسرحيات')return false;if(window.__bad&&q[0]!=='إسلاميات'&&q.slice(2,7).some(x=>typeof x==='string'&&!/^https?:/.test(x)&&window.__bad(x)))return false;const n=KQ(q);if(k.has(n))return false;k.add(n);return true});_ql=sig}return _qu}
+function QSU(){const LV_=(typeof LIVE!=='undefined')?LIVE:[];const sig=QS.length+'|'+LV_.length+'|'+(LV_[0]?LV_[0][2].length:0)+'|'+(window.__liveGen||0);if(_ql!==sig){const k=new Set();_qu=LV_.concat(QS).filter(q=>{if(q[0]==='مسرحيات'||q[0]==='استماع'||q[7])return false;if(window.__bad&&q[0]!=='إسلاميات'&&q.slice(2,7).some(x=>typeof x==='string'&&!/^https?:/.test(x)&&window.__bad(x)))return false;const n=KQ(q);if(k.has(n))return false;k.add(n);return true});_ql=sig}return _qu}
 function getSeen(){let a=[];try{a=JSON.parse(localStorage.getItem('mg_seen2')||'null')}catch(e){}if(!Array.isArray(a)){a=[];try{a=JSON.parse(localStorage.getItem('mg_seen')||'[]').map(NK)}catch(e){}}return a}
 function getBuilt(){try{const a=JSON.parse(localStorage.getItem('mg_built')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function getRec(){try{const a=JSON.parse(localStorage.getItem('mg_rec')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -554,7 +554,7 @@ async function board(){
  $('lb-local').innerHTML=lb.map(x=>`<li>${esc(x.n)}: ${M(x.s)}</li>`).join('')||'<li>لا توجد نتائج بعد</li>';
 
 }
-function refreshCats(){let sv=null;try{sv=localStorage.getItem('mg_cat')}catch(e){}const cur=$('cat').value&&$('cat').value!=='all'?$('cat').value:(sv||'all');$('cat').innerHTML=['all','استماع',...new Set(QSU().map(q=>q[0]).filter(c=>c!=='استماع'))].map(c=>`<option value="${c}">${c==='all'?'كل الفئات':c==='استماع'?'الاستماع: من هذا القارئ؟':c}</option>`).join('');$('cat').value=[...$('cat').options].some(o=>o.value===cur)?cur:'all'}
+function refreshCats(){let sv=null;try{sv=localStorage.getItem('mg_cat')}catch(e){}const cur=$('cat').value&&$('cat').value!=='all'?$('cat').value:(sv||'all');$('cat').innerHTML=['all',...new Set(QSU().map(q=>q[0]).filter(c=>c!=='استماع'))].map(c=>`<option value="${c}">${c==='all'?'كل الفئات':c==='استماع'?'الاستماع: من هذا القارئ؟':c}</option>`).join('');$('cat').value=[...$('cat').options].some(o=>o.value===cur)?cur:'all'}
 fetch('questions.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length>=40&&j.every(q=>Array.isArray(q)&&q.length===7)){const keep=QS.filter(q=>q[8]);QS.length=0;j.forEach(q=>QS.push(q));keep.forEach(q=>QS.push(q));refreshCats()}}).catch(()=>{});
 refreshCats();(function(){let n=0;const t=setInterval(()=>{try{if(++n>80){clearInterval(t);return}if(QSU().length&&[...$('cat').options].length<=2)refreshCats();else if(n>6&&[...$('cat').options].length>2)clearInterval(t)}catch(e){}},500)})();window.addEventListener('load',()=>setTimeout(refreshCats,300));$('cat').onchange=()=>{try{localStorage.setItem('mg_cat',$('cat').value)}catch(e){}}
 $('name').value=localStorage.getItem('mg_name')||'';
