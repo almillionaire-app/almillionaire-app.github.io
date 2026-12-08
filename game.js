@@ -1,4 +1,4 @@
-const BUILD='58';const AV='50';const AM='55';
+const BUILD='64';const AV='50';const AM='55';
 const OH=s=>{s=String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,' ').trim();let a=2166136261,b=5381;for(const c of s){const k=c.codePointAt(0);a=Math.imul(a^k,16777619)>>>0;b=(Math.imul(b,33)+k)>>>0}return a.toString(36)+'-'+b.toString(36)};
 const $=id=>document.getElementById(id);
 const LEVELS=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
@@ -89,7 +89,7 @@ let ready=(async()=>{
  window.__restP=(async()=>{await critP;const t0=Date.now();await new Promise(r=>{const t=setInterval(()=>{if((unlocked&&mus.readyState>=3&&!mus.paused&&mus.currentTime>1)||Date.now()-t0>14000){clearInterval(t);r()}},200)});await pool(rest,LOWMEM?1:3);window.__restLoaded=true})();
  await critP;
 })();
-function hitLd(tag){try{const o={d:devId(),b:BUILD,a:0,ld:Object.assign({t:tag,hz:ac.sampleRate,st:ac.state,mn:(typeof musNode!=='undefined'&&musNode)?1:0,nb:Object.keys(bufs).length,rl:window.__restLoaded?1:0},LD)};fetch('api/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}}
+function hitLd(tag){}
 let unlocked=false,wantTrack=null,curTrack=null,fadeT=null,musVol=1,duckOn=false;
 function setMusVol(v){v=Math.max(0,Math.min(1,v));musVol=v;if(musNode){try{musGain.gain.setTargetAtTime(v,ac.currentTime,.05)}catch(e){musGain.gain.value=v}}else{try{mus.volume=v}catch(e){}}}
 function fadeTo(v,ms,done){clearInterval(fadeT);const s=musVol,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);setMusVol(s+(v-s)*k);if(k>=1){clearInterval(fadeT);done&&done()}},40)}
@@ -219,9 +219,10 @@ function pickQ(lv,cat,game,only){
  const inCat=q=>only||cat==='all'||q[0]===cat;
  const seenCat=P.filter(q=>ok(q)&&inCat(q)&&rank.has(KQ(q))).sort((x,y)=>rank.get(KQ(x))-rank.get(KQ(y))).slice(0,6);
  const tiers=[P.filter(q=>ok(q)&&inCat(q)&&!rank.has(KQ(q))&&!recent.has(KQ(q))),P.filter(q=>ok(q)&&!rank.has(KQ(q))&&!recent.has(KQ(q))&&game.filter(x=>x&&x[0]===q[0]).length<2),P.filter(q=>ok(q)&&inCat(q)&&!rank.has(KQ(q))),seenCat,P.filter(q=>ok(q)&&!rank.has(KQ(q))&&game.filter(x=>x&&x[0]===q[0]).length<2),P.filter(q=>ok(q)&&!rank.has(KQ(q)))];
+ if(!only&&cat!=='all'){const T0=tiers.slice();tiers.length=0;tiers.push(T0[0],T0[2],T0[3],P.filter(q=>ok(q)&&inCat(q)),...T0.slice(1,2),T0[4],T0[5])}
  if(only)tiers.push(P.filter(ok),P.filter(q=>!inGame.has(KQ(q))&&!rank.has(KQ(q))),P.filter(q=>!inGame.has(KQ(q))));
  const lastT=(()=>{for(let i=game.length-1;i>=0;i--)if(game[i])return qType(game[i]);return ''})(),prevT=(()=>{let c=0;for(let i=game.length-1;i>=0;i--)if(game[i]){c++;if(c===2)return qType(game[i])}return ''})();
- for(let t of tiers)if(t.length){if(!only){const d=t.filter(q=>qType(q)!==lastT&&qType(q)!==prevT),d1=t.filter(q=>qType(q)!==lastT);t=d.length>=3?d:d1.length>=3?d1:t}if(only){const v=t.filter(q=>!gameRec.has(q[3])&&!recRec.has(q[3]));const v2=t.filter(q=>!gameRec.has(q[3]));t=v.length?v:v2.length?v2:t}return t[Math.floor(Math.random()*t.length)]}
+ for(let t of tiers)if(t.length){if(!only){const d=t.filter(q=>qType(q)!==lastT&&qType(q)!==prevT),d1=t.filter(q=>qType(q)!==lastT);t=d.length>=3?d:d1.length>=3?d1:t}if(only){const v=t.filter(q=>!gameRec.has(q[3])&&!recRec.has(q[3]));const v2=t.filter(q=>!gameRec.has(q[3]));t=v.length?v:v2.length?v2:t}let r=t[Math.floor(Math.random()*t.length)];if(only&&r&&/^own\//.test(r[7]||'')){const sf=q=>/^own\/([a-z]+)/.exec(q[7]||'');const og={};t.forEach(q=>{const m=sf(q);if(m)(og[m[1]]=og[m[1]]||[]).push(q)});const ks=Object.keys(og);if(ks.length>1){const gg=og[ks[Math.floor(Math.random()*ks.length)]];r=gg[Math.floor(Math.random()*gg.length)]}}return r}
  const old=P.filter(ok).sort((x,y)=>rank.get(KQ(x))-rank.get(KQ(y)));
  const k=Math.min(old.length,6);return old[Math.floor(Math.random()*k)]||P.find(q=>q[1]===lv)||P[0];
 }
@@ -253,17 +254,13 @@ function build(cat,keep){const out=[];const fs=cat==='all'?fairSplit():null;wind
      if(moved&&repl){out[j]=moved;out[i]=repl;elig=[j];li=out.map((q,k)=>k).filter(k=>out[k]&&out[k][7])}}}
    if(elig.length){
     const all=['furqan_1','furqan_2','furqan_3','furqan_4','furqan_5','isra_1','isra_2','isra_3'];
-    let bag=[];try{bag=JSON.parse(localStorage.getItem('mg_own')||'[]')}catch(e){}
     let hist=[];try{hist=JSON.parse(localStorage.getItem('mg_own_h')||'[]')}catch(e){}
-    if(!Array.isArray(bag)||!bag.some(b=>all.includes(b))){
-     const order=[],pool2=all.slice();
-     for(let p=0;p<all.length&&pool2.length;p++){const ban=new Set(hist.slice(-(7-p)).concat(order));
-      const cs=pool2.filter(x=>!ban.has(x));const pk=cs.length?cs[Math.floor(Math.random()*cs.length)]:pool2[Math.floor(Math.random()*pool2.length)];
-      order.push(pk);pool2.splice(pool2.indexOf(pk),1)}
-     bag=order.reverse().concat(pool2);
-    }
-    const f=bag.pop();hist.push(f);
-    try{localStorage.setItem('mg_own',JSON.stringify(bag.filter(b=>all.includes(b))));localStorage.setItem('mg_own_h',JSON.stringify(hist.slice(-7)))}catch(e){}
+    if(!Array.isArray(hist))hist=[];
+    const sur=x=>String(x).split('_')[0],lastS=hist.length?sur(hist[hist.length-1]):null;
+    const wantS=lastS?(lastS==='furqan'?'isra':'furqan'):(Math.random()<.5?'furqan':'isra');
+    let cs=all.filter(x=>sur(x)===wantS&&!hist.slice(-3).includes(x));if(!cs.length)cs=all.filter(x=>sur(x)===wantS);
+    const f=cs[Math.floor(Math.random()*cs.length)];hist.push(f);
+    try{localStorage.setItem('mg_own','[]');localStorage.setItem('mg_own_h',JSON.stringify(hist.slice(-7)))}catch(e){}
     const idx=elig[Math.floor(Math.random()*elig.length)];
     const cand=LIVE.filter(q=>isOwn(q)&&q[7].indexOf(f)>=0);
     const ex=cand.find(q=>q[1]===LV(idx))||cand[0];
@@ -274,9 +271,9 @@ function build(cat,keep){const out=[];const fs=cat==='all'?fairSplit():null;wind
 function nameOk(n){if(typeof n!=='string')return false;n=n.trim();if(n.length<2||n.length>20)return false;if(!/^[\u0621-\u064A\u0671-\u06D3A-Za-z]+(?: [\u0621-\u064A\u0671-\u06D3A-Za-z]+)*$/.test(n))return false;const L=n.replace(/ /g,'');if(L.length<2)return false;if(/(.)\1\1/.test(L))return false;if(new Set(L.toLowerCase()).size<2)return false;return true}
 window.nameOk=nameOk;
 function devId(){let d='';try{d=localStorage.getItem('mg_dev')||''}catch(e){}if(!d){d=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);try{localStorage.setItem('mg_dev',d)}catch(e){}}return d}
-async function syncSeen(nm){try{const c=new AbortController();const t=setTimeout(()=>c.abort(),1500);const r=await fetch('api/seen?n='+encodeURIComponent(nm),{cache:'no-store',signal:c.signal});clearTimeout(t);if(!r.ok)return;const a=await r.json();if(!Array.isArray(a)||!a.length)return;const loc=getSeen();const set=new Set(loc);const m=loc.concat(a.filter(x=>typeof x==='string'&&!set.has(x)));localStorage.setItem('mg_seen2',JSON.stringify(m.slice(-6000)))}catch(e){}}
-function pushSeen(nm,qs){try{const q=qs.filter(Boolean).map(x=>KQ(x));fetch('api/seen',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({n:nm,q:q}),keepalive:true}).catch(()=>{});fetch('api/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({d:devId(),b:BUILD,a:0}),keepalive:true}).catch(()=>{})}catch(e){}}
-function hitClip(k){try{const o={d:devId(),b:BUILD,a:0};o[k]=1;fetch('api/hit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(e){}}
+async function syncSeen(nm){}
+function pushSeen(nm,qs){}
+function hitClip(k){}
 async function start(){
  const nm=$('name').value.trim().replace(/\s+/g,' ');if(!nm){say('اكتب اسمك أولا');$('name').focus();return}
  if(!nameOk(nm)){say('اكتب اسمك الحقيقي بحروف فقط، من حرفين إلى عشرين حرفا');$('name').focus();return}
@@ -505,7 +502,7 @@ const FRT={a:o=>`همم... خليني أفكر شوية... أنا أرجّح ا�
  u1:o=>`همم... مش متأكد، بس أميل للخيار ${o}.`,u2:o=>`صعبة شوية... أظن الخيار ${o}، لكن مش واثق.`,
  g1:o=>`والله ما أعرف... بخمّن الخيار ${o}.`,g2:o=>`مش عارف خالص... خليك على الخيار ${o}، تخمين بس.`};
 function friendText(i,v){return FRT[v](ORD[i])}
-function friendTag(correct,has){const r=Math.random(),t=correct?(r<.55?'s':r<.85?'u':'g'):(r<.15?'s':r<.6?'u':'g');const v=t+(1+Math.floor(Math.random()*2));return has(v)?v:(t==='s'?'b':'a')}
+function friendTag(correct,has){const r=Math.random(),t=correct?'s':(r<.15?'s':r<.6?'u':'g');const v=t+(1+Math.floor(Math.random()*2));return has(v)?v:(t==='s'?'b':'a')}
 function swapQ(){
  lifeline('swap',done=>{
   const nq=pickQ(LV(G.i),$('cat').value,G.qs,!!G.cur[7]);
@@ -522,7 +519,7 @@ function moreTime(){
 function phone(){
  lifeline('phone',done=>{
   const vis=visible(),ci=G.opts.indexOf(G.cur[3]);
-  let pick=ci;if(Math.random()>=.75){const w=vis.filter(i=>i!==ci);pick=w[Math.floor(Math.random()*w.length)]}
+  const pick=ci;
   const v=friendTag(pick===ci,x=>S.comm&&unlocked&&bufs['v/fr'+(pick+1)+x]),text='صديقك يقول: '+friendText(pick,v);
   const FRIEND_MS=30000;let ft0=Date.now();let ended=false;const fin=()=>{if(ended)return;ended=true;aidShow(text);setTimeout(done,Math.max(2500,FRIEND_MS-(Date.now()-ft0)))};
   const id='fr'+(pick+1)+v;
@@ -546,27 +543,24 @@ function end(walked){
  if(win){sfx('real_a600',.9);sfx('real_c2',.7)}
  {const sayEnd=()=>say(head+' '+$('end-text').textContent);if(walked){window.__sayEnd=sayEnd;setTimeout(()=>{const f=window.__sayEnd;window.__sayEnd=null;f&&f()},20000)}else setTimeout(sayEnd,900)}
  let lb=[];try{lb=JSON.parse(localStorage.getItem('mg_lb')||'[]')}catch(e){}lb.push({n:G.name,s:G.score,d:Date.now()});lb.sort((a,b)=>b.s-a.s);localStorage.setItem('mg_lb',JSON.stringify(lb.slice(0,10)));
- fetch('api/lb',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:G.name,score:G.score})}).catch(()=>{});
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function board(){
  show('board');
  let lb=[];try{lb=JSON.parse(localStorage.getItem('mg_lb')||'[]')}catch(e){}
  $('lb-local').innerHTML=lb.map(x=>`<li>${esc(x.n)}: ${M(x.s)}</li>`).join('')||'<li>لا توجد نتائج بعد</li>';
- $('lb-online').innerHTML='';$('lb-status').textContent='جاري التحميل';
- try{const r=await fetch('api/lb');if(!r.ok)throw 0;const d=await r.json();$('lb-status').textContent=d.length?'':'لا توجد نتائج بعد';$('lb-online').innerHTML=d.map(x=>`<li>${esc(x.n)}: ${M(x.s)}</li>`).join('')}
- catch(e){$('lb-status').textContent='الترتيب على الإنترنت غير متاح حاليا.'}
+
 }
 function refreshCats(){let sv=null;try{sv=localStorage.getItem('mg_cat')}catch(e){}const cur=$('cat').value&&$('cat').value!=='all'?$('cat').value:(sv||'all');$('cat').innerHTML=['all','استماع',...new Set(QSU().map(q=>q[0]).filter(c=>c!=='استماع'))].map(c=>`<option value="${c}">${c==='all'?'كل الفئات':c==='استماع'?'الاستماع: من هذا القارئ؟':c}</option>`).join('');$('cat').value=[...$('cat').options].some(o=>o.value===cur)?cur:'all'}
 fetch('questions.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length>=40&&j.every(q=>Array.isArray(q)&&q.length===7)){const keep=QS.filter(q=>q[8]);QS.length=0;j.forEach(q=>QS.push(q));keep.forEach(q=>QS.push(q));refreshCats()}}).catch(()=>{});
-refreshCats();$('cat').onchange=()=>{try{localStorage.setItem('mg_cat',$('cat').value)}catch(e){}}
+refreshCats();(function(){let n=0;const t=setInterval(()=>{try{if(++n>80){clearInterval(t);return}if(QSU().length&&[...$('cat').options].length<=2)refreshCats();else if(n>6&&[...$('cat').options].length>2)clearInterval(t)}catch(e){}},500)})();window.addEventListener('load',()=>setTimeout(refreshCats,300));$('cat').onchange=()=>{try{localStorage.setItem('mg_cat',$('cat').value)}catch(e){}}
 $('name').value=localStorage.getItem('mg_name')||'';
 $('set-music').value=S.music;$('set-comm').value=S.comm;$('set-time').value=S.time;$('set-conf').value=S.conf;
 for(const [id,k] of [['set-music','music'],['set-comm','comm'],['set-time','time'],['set-conf','conf']])$(id).onchange=e=>{S[k]=+e.target.value;save();if(k==='music'){S.music?music(wantTrack||'menu',true):stopMusic()}};
 $('lb-del').onclick=()=>{$('lb-confirm').hidden=false;$('lb-del').hidden=true;setTimeout(()=>$('lb-ask').focus(),80)};
 $('lb-no').onclick=()=>{$('lb-confirm').hidden=true;$('lb-del').hidden=false;setTimeout(()=>$('lb-del').focus(),80)};
-$('lb-yes').onclick=async()=>{localStorage.removeItem('mg_lb');let ok=true;try{const r=await fetch('api/lb',{method:'DELETE',headers:{'content-type':'application/json'},body:JSON.stringify({confirm:true})});ok=r.ok}catch(e){ok=false}
- $('lb-confirm').hidden=true;$('lb-del').hidden=false;await board();say(ok?'تم حذف لوحة المتصدرين':'تم حذف النتائج على هذا الجهاز، وتعذر حذف الترتيب على الإنترنت');setTimeout(()=>$('lb-del').focus(),150)};
+$('lb-yes').onclick=async()=>{localStorage.removeItem('mg_lb');
+ $('lb-confirm').hidden=true;$('lb-del').hidden=false;await board();say('تم حذف النتائج على هذا الجهاز');setTimeout(()=>$('lb-del').focus(),150)};
 $('start').onclick=start;$('btn-board').onclick=board;$('end-board').onclick=board;
 $('btn-set').onclick=()=>show('set');$('btn-help').onclick=()=>show('help');
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(hd>0)history.back();else show('home')});
