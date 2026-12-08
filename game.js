@@ -1,4 +1,4 @@
-const BUILD='67';const AV='50';const AM='55';
+const BUILD='68';const AV='50';const AM='55';
 const OH=s=>{s=String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,' ').trim();let a=2166136261,b=5381;for(const c of s){const k=c.codePointAt(0);a=Math.imul(a^k,16777619)>>>0;b=(Math.imul(b,33)+k)>>>0}return a.toString(36)+'-'+b.toString(36)};
 const $=id=>document.getElementById(id);
 const LEVELS=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
@@ -193,12 +193,12 @@ let bed=null;
 const CRD=i=>i<2?.2:i<5?.35:i<8?.5:i<11?.7:.9;const EN=i=>i<3?1:i<6?2:i<10?3:4;
 
 const celP=new Audio();celP.loop=true;celP.preload='auto';
-function crowd(n,vol,ramp){if(bed){try{bed.s.stop()}catch(e){}bed=null}if(!n||!S.music||!unlocked||LQM())return;if(PLAIN){try{celP.src='s/'+n+'.mp3?v='+AV;celP.loop=true;celP.volume=Math.max(0,Math.min(1,vol));const p=celP.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}bed={s:{stop(){try{celP.pause()}catch(e){}}}};return}LD.cp++;if(!bufs['s/'+n]){LD.cm++;loadBuf('s/'+n,'s/'+n+'.mp3?v='+AV);if(celGain){LD.ce++;const t=ac.currentTime;celGain.gain.cancelScheduledValues(t);celGain.gain.setValueAtTime(ramp?0.0001:vol,t);if(ramp)celGain.gain.linearRampToValueAtTime(vol,t+ramp);cel.src='s/'+n+'.mp3?v='+AV;try{const p=cel.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}bed={s:{stop(){try{cel.pause()}catch(e){}}}}}return}const s=ac.createBufferSource();s.buffer=bufs['s/'+n];s.loop=true;const g=ac.createGain();g.gain.value=ramp?0.0001:vol;if(ramp){g.gain.setValueAtTime(0.0001,ac.currentTime);g.gain.linearRampToValueAtTime(vol,ac.currentTime+ramp)}s.connect(g);g.connect(sfxBus);s.start();bed={s}}
+function crowd(n,vol,ramp){if(bed){try{bed.s.stop()}catch(e){}bed=null}if(!n||!S.music||!unlocked)return;if(PLAIN){try{celP.src='s/'+n+'.mp3?v='+AV;celP.loop=true;celP.volume=Math.max(0,Math.min(1,vol));const p=celP.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}bed={s:{stop(){try{celP.pause()}catch(e){}}}};return}LD.cp++;if(!bufs['s/'+n]){LD.cm++;loadBuf('s/'+n,'s/'+n+'.mp3?v='+AV);if(celGain){LD.ce++;const t=ac.currentTime;celGain.gain.cancelScheduledValues(t);celGain.gain.setValueAtTime(ramp?0.0001:vol,t);if(ramp)celGain.gain.linearRampToValueAtTime(vol,t+ramp);cel.src='s/'+n+'.mp3?v='+AV;try{const p=cel.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}bed={s:{stop(){try{cel.pause()}catch(e){}}}}}return}const s=ac.createBufferSource();s.buffer=bufs['s/'+n];s.loop=true;const g=ac.createGain();g.gain.value=ramp?0.0001:vol;if(ramp){g.gain.setValueAtTime(0.0001,ac.currentTime);g.gain.linearRampToValueAtTime(vol,ac.currentTime+ramp)}s.connect(g);g.connect(sfxBus);s.start();bed={s}}
 function tone(f,t0,d,type='sine',v=.12){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(sfxBus);const t=ac.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}
 function chord(fs,t0,d,type,v){fs.forEach(f=>tone(f,t0,d,type,v))}
 let lastCv=0;
 function sting(ok,big){if(!S.music||!unlocked)return;
- if(LQM()){if(ok)sfx('ap_med',.3);return}
+ if(LQM()){if(ok)sfx('ap_med',.55);return}
  if(ok){if(G.i===N-1)sfx('st_million',.55);else if(CHECK.includes(G.i))sfx('st_safe',.6);else{let c;do{c=1+Math.floor(Math.random()*5)}while(c===lastCv);lastCv=c;sfx('cv'+c,.55)}}else sfx('st_wrong',1)}
 function stageSting(){}
 function lockTone(){if(!S.music||!unlocked)return;sfx('st_lock',.8);sfx('st_hit',1)}
@@ -279,13 +279,13 @@ function hitClip(k){}
 async function start(){
  const nm=$('name').value.trim().replace(/\s+/g,' ');if(!nm){say('اكتب اسمك أولا');$('name').focus();return}
  if(!nameOk(nm)){say('اكتب اسمك الحقيقي بحروف فقط، من حرفين إلى عشرين حرفا');$('name').focus();return}
- localStorage.setItem('mg_name',nm);unlock();music('b1',true);
+ localStorage.setItem('mg_name',nm);unlock();if($('cat').value!=='استماع')music('b1',true);else{clearInterval(fadeT);try{mus.pause()}catch(e){}curTrack=null}
  try{await syncSeen(nm)}catch(e){}
  try{if(typeof refreshLive==='function')await Promise.race([window.__livep||refreshLive(),sleep(2000)])}catch(e){}
  G={right:0,name:nm,qs:build($('cat').value),i:0,fifty:false,aud:false,phone:false,swap:false,time2:false,hint:false,dbl:false,dblArmed:false,score:0,over:false,hidden:[],paused:false};
  try{pushSeen(nm,G.qs)}catch(e){}
  await Promise.race([ready,sleep(9000)]);
- music('b1');
+ if($('cat').value!=='استماع')music('b1');
  let go=false;const myG=G;const once=()=>{if(!go&&G===myG&&!G.over){go=true;ask()}};const hasIntro=S.comm&&unlocked&&Object.keys(manifest).some(i=>manifest[i]==='intro'&&bufs['v/'+i]);
  // the question waits for the intro clip's real end (+ the 300 ms pump gap + 100 ms), never a fixed delay; 25 s is only a safety net if audio never starts
  setTimeout(once,hasIntro?25000:7000);comm('intro',()=>setTimeout(once,100));
@@ -320,7 +320,7 @@ function ask2(){setTimeout(()=>{G.noNext=0},0);
 }
 function resumeBed(tok,after){
  if(!G||G.clipTok!==tok||G.clipDone)return;G.clipDone=true;
- if(LQM()){mus.onended=null;mus.onerror=null;after&&after();return}
+ if(LQM()){mus.onended=null;mus.onerror=null;crowd('murmur',CRD(G.i),3.5);after&&after();return}
  const bed=bedOf(G.i);mus.onended=null;mus.onerror=null;mus.loop=true;curTrack=bed;mus.src='a/'+bed+'.mp3?v='+AM;setMusVol(0);const p=mus.play();if(p&&p.catch)p.catch(()=>{});fadeTo(1,3500);
  crowd('murmur',CRD(G.i),3.5);after&&after();
 }
