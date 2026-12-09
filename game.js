@@ -1,4 +1,4 @@
-const BUILD='69';const AV='50';const AM='55';
+const BUILD='70';const AV='50';const AM='55';
 const OH=s=>{s=String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,' ').trim();let a=2166136261,b=5381;for(const c of s){const k=c.codePointAt(0);a=Math.imul(a^k,16777619)>>>0;b=(Math.imul(b,33)+k)>>>0}return a.toString(36)+'-'+b.toString(36)};
 const $=id=>document.getElementById(id);
 const LEVELS=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
@@ -310,13 +310,14 @@ function ask2(){setTimeout(()=>{G.noNext=0},0);
  show('game',null,true);
  $('aid').hidden=true;$('aid').textContent='';
  const qline=`السؤال ${ORDQ[G.i]}: ${q[2]}`;
+ {const e=$('h-q');if(e){e.removeAttribute('aria-label');if(e.textContent!==qline)e.textContent=qline}}
  const box=$('opts');box.innerHTML='';
  G.opts.forEach((o,k)=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=`${k+1}. ${o}`;b.setAttribute('aria-label',`الخيار ${k+1}: ${o}`);b.type='button';let lt=0;const act=()=>{const t=Date.now();if(t-lt<400)return;lt=t;pick(k)};b.onclick=act;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}};box.appendChild(b)});
  setLife();
  $('l-replay').hidden=!(q[7]||q[8]);
  const spoken=false;
  if(q[7])startClip(q);else if(q[8])startPlay(q);else startTimer();
- setTimeout(()=>{if(G&&G.cur===q&&!G.locked){const e=$('h-q');if(e){if(e.textContent!==qline)e.textContent=qline;e.removeAttribute('aria-label');e.focus()}}},500);
+ setTimeout(()=>{if(G&&G.cur===q&&!G.locked&&G.annQ!==q){const e=$('h-q');if(e){G.annQ=q;(window.__ann=window.__ann||[]).push([G.i,qline]);if(e.textContent!==qline)e.textContent=qline;if(document.activeElement!==e)e.focus()}}},500);
 }
 function resumeBed(tok,after){
  if(!G||G.clipTok!==tok||G.clipDone)return;G.clipDone=true;
