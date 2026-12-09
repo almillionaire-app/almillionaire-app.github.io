@@ -1,4 +1,4 @@
-const BUILD='70';const AV='50';const AM='55';
+const BUILD='71';const AV='50';const AM='55';
 const OH=s=>{s=String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\s+/g,' ').trim();let a=2166136261,b=5381;for(const c of s){const k=c.codePointAt(0);a=Math.imul(a^k,16777619)>>>0;b=(Math.imul(b,33)+k)>>>0}return a.toString(36)+'-'+b.toString(36)};
 const $=id=>document.getElementById(id);
 const LEVELS=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
@@ -14,10 +14,11 @@ let S=loadS();
 let G=null,tmr=null,prev='home',cur='home',manifest={};
 const save=()=>localStorage.setItem('mg_settings',JSON.stringify(S));
 const sleep=t=>new Promise(r=>setTimeout(r,t));
-function say(t){const l=$('live');l.textContent='';setTimeout(()=>{l.textContent=t;setTimeout(()=>{if(l.textContent===t)l.textContent=''},9000)},60)}
-function aidShow(t){const a=$('aid');a.hidden=false;a.textContent=t;a.setAttribute('tabindex','-1');a.setAttribute('role','group');a.setAttribute('aria-label','نتيجة وسيلة المساعدة');setTimeout(()=>{try{a.focus({preventScroll:false})}catch(e){a.focus()}},80)}
+function SR(t){return String(t==null?'':t).replace(/\u06E1/g,'\u0652').replace(/[\u0610-\u061A\u06D6-\u06E0\u06E2-\u06ED\u08D3-\u08FF]/g,'')}
+function say(t){t=SR(t);const l=$('live');l.textContent='';setTimeout(()=>{l.textContent=t;setTimeout(()=>{if(l.textContent===t)l.textContent=''},9000)},60)}
+function aidShow(t){t=SR(t);const a=$('aid');a.hidden=false;a.textContent=t;a.setAttribute('tabindex','-1');a.setAttribute('role','group');a.setAttribute('aria-label','نتيجة وسيلة المساعدة');setTimeout(()=>{try{a.focus({preventScroll:false})}catch(e){a.focus()}},80)}
 function aidAfter(clipKey,t,extra){let d=false;const go=()=>{if(d)return;d=true;aidShow(t);extra&&extra()};if(S.comm&&unlocked&&Object.keys(manifest).some(i=>manifest[i]===clipKey)){comm(clipKey,go);setTimeout(go,9000)}else go()}
-function sayP(t){const l=$('livep');l.textContent='';setTimeout(()=>{l.textContent=t;setTimeout(()=>{if(l.textContent===t)l.textContent=''},4000)},60)}
+function sayP(t){t=SR(t);const l=$('livep');l.textContent='';setTimeout(()=>{l.textContent=t;setTimeout(()=>{if(l.textContent===t)l.textContent=''},4000)},60)}
 function show(id,focusId,noFocus){navPush(id);if(id==='home'&&!popping)navHome();try{if(id==='home'&&window.__stale&&window.__chkv)setTimeout(window.__chkv,50)}catch(e){}
  try{const ae=document.activeElement;if(ae&&ae.closest){const h=ae.closest('#s-home,#s-game,#s-result,#s-end,#s-board,#s-set,#s-help');if(h&&h.id!=='s-'+id)ae.blur()}}catch(e){}
  ['home','game','result','end','board','set','help'].forEach(s=>$('s-'+s).hidden=s!==id);prev=cur==='board'||cur==='set'||cur==='help'?prev:cur;cur=id;
@@ -309,10 +310,10 @@ function ask2(){setTimeout(()=>{G.noNext=0},0);
  if(G.i<14)pre(bedOf(G.i+1));
  show('game',null,true);
  $('aid').hidden=true;$('aid').textContent='';
- const qline=`السؤال ${ORDQ[G.i]}: ${q[2]}`;
+ const qline=SR(`السؤال ${ORDQ[G.i]}: ${q[2]}`);
  {const e=$('h-q');if(e){e.removeAttribute('aria-label');if(e.textContent!==qline)e.textContent=qline}}
  const box=$('opts');box.innerHTML='';
- G.opts.forEach((o,k)=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=`${k+1}. ${o}`;b.setAttribute('aria-label',`الخيار ${k+1}: ${o}`);b.type='button';let lt=0;const act=()=>{const t=Date.now();if(t-lt<400)return;lt=t;pick(k)};b.onclick=act;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}};box.appendChild(b)});
+ G.opts.forEach((o,k)=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=SR(`${k+1}. ${o}`);b.setAttribute('aria-label',SR(`الخيار ${k+1}: ${o}`));b.type='button';let lt=0;const act=()=>{const t=Date.now();if(t-lt<400)return;lt=t;pick(k)};b.onclick=act;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}};box.appendChild(b)});
  setLife();
  $('l-replay').hidden=!(q[7]||q[8]);
  const spoken=false;
@@ -386,7 +387,7 @@ function setLife(){
 }
 const ORDQ=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر'];
 function info(){return `السؤال ${G.i+1} من ${N}. القيمة: ${M(LEVELS[G.i])}. الفئة: ${G.cur[0]}. رصيدك الآن: ${M(G.score)}.`}
-function qText(){const q=G.cur;return `السؤال ${ORDQ[G.i]}. ${q[2]} `+G.opts.map((o,k)=>G.hidden.includes(k)?'':`الخيار ${k+1}: ${o}.`).join(' ')}
+function qText(){const q=G.cur;return SR(`السؤال ${ORDQ[G.i]}. ${q[2]} `+G.opts.map((o,k)=>G.hidden.includes(k)?'':`الخيار ${k+1}: ${o}.`).join(' '))}
 function announceQ(){if(!G||!G.cur||G.locked)return;const l=$('live');l.textContent='';setTimeout(()=>{if(G&&G.cur&&!G.locked){const t=qText();l.textContent=t;setTimeout(()=>{if(l.textContent===t)l.textContent=''},9000)}},350)}
 
 const hostHas=k=>S.comm&&unlocked&&Object.keys(manifest).some(i=>manifest[i]===k&&bufs['v/'+i]);
@@ -438,7 +439,7 @@ function reveal(k){hbStop();window.__revAt=performance.now();
  sting(ok,ok&&(CHECK.includes(G.i)||G.i===N-1));
  let head,msg;const last=ok&&G.i===N-1;
  if(ok){G.score=LEVELS[G.i];G.right=(G.right||0)+1;head='إجابة صحيحة';msg=`رصيدك الآن ${M(G.score)}.`;if(CHECK.includes(G.i))msg+=` وصلت إلى مرحلة أمان: لن ينزل رصيدك عن ${M(G.score)}.`}
- else{G.score=safeScore(G.i);head=(k<0?'انتهى الوقت. ':'إجابة خاطئة. ')+`الجواب الصحيح: ${q[3]}`;msg=`تخرج بـ ${M(G.score)}.`+(G.score?' هذه آخر مرحلة أمان وصلت إليها.':' لم تصل إلى مرحلة أمان.');G.over=true}
+ else{G.score=safeScore(G.i);head=(k<0?'انتهى الوقت. ':'إجابة خاطئة. ')+SR(`الجواب الصحيح: ${q[3]}`);msg=`تخرج بـ ${M(G.score)}.`+(G.score?' هذه آخر مرحلة أمان وصلت إليها.':' لم تصل إلى مرحلة أمان.');G.over=true}
  $('h-res').textContent=head;$('res-text').textContent=msg;$('h-res').setAttribute('aria-label',head+'. '+msg);
  $('next').textContent=G.over||last?'عرض النتيجة النهائية':'السؤال التالي';
  G.finish=G.over||last;
